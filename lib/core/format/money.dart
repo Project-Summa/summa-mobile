@@ -10,6 +10,7 @@ String formatMoney(
   required String currencyCode,
   bool signed = false,
   String? locale,
+  bool omitDecimalsWhenWhole = false,
 }) {
   final symbol =
       NumberFormat.simpleCurrency(locale: locale, name: currencyCode)
@@ -19,6 +20,14 @@ String formatMoney(
     symbol: '',
     decimalDigits: 2,
   ).format(amountMinor.abs() / 100.0);
+  var body = number;
+  if (omitDecimalsWhenWhole && amountMinor % 100 == 0) {
+    body = NumberFormat.currency(
+      locale: locale,
+      symbol: '',
+      decimalDigits: 0,
+    ).format(amountMinor.abs() / 100.0);
+  }
   final sign = amountMinor < 0 ? '-' : (signed ? '+' : '');
-  return '$sign$symbol$number';
+  return '$sign$symbol$body';
 }

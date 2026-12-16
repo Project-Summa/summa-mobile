@@ -5,6 +5,7 @@ import '../core/theme/tokens.dart';
 ThemeData buildTheme({Color accent = AccentPalette.purple}) {
   return ThemeData(
     useMaterial3: true,
+    fontFamily: 'Inter',
     colorScheme: ColorScheme.fromSeed(
       seedColor: accent,
       brightness: Brightness.light,
@@ -37,6 +38,7 @@ ThemeData buildTheme({Color accent = AccentPalette.purple}) {
 ThemeData buildDarkTheme({Color accent = AccentPalette.purple}) {
   return ThemeData(
     useMaterial3: true,
+    fontFamily: 'Inter',
     colorScheme: ColorScheme.fromSeed(
       seedColor: accent,
       brightness: Brightness.dark,
