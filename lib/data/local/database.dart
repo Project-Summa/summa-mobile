@@ -4,6 +4,14 @@ import 'package:uuid/uuid.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../core/constants.dart';
+import 'daos/account_dao.dart';
+import 'daos/attachment_dao.dart';
+import 'daos/budget_dao.dart';
+import 'daos/category_dao.dart';
+import 'daos/profile_dao.dart';
+import 'daos/transaction_dao.dart';
+import 'daos/transaction_split_dao.dart';
+import 'daos/workspace_dao.dart';
 
 part 'database.g.dart';
 
@@ -18,6 +26,15 @@ part 'database.g.dart';
   TransactionSplits,
   Budgets,
   Attachments,
+], daos: [
+  WorkspaceDao,
+  ProfileDao,
+  AccountDao,
+  CategoryDao,
+  TransactionDao,
+  TransactionSplitDao,
+  BudgetDao,
+  AttachmentDao,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
@@ -30,8 +47,35 @@ class AppDatabase extends _$AppDatabase {
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (Migrator m) async {
           await m.createAll();
+          await _createIndexes();
+        },
+        onUpgrade: (Migrator m, int from, int to) async {
+          // Future schema changes land here.
         },
       );
+
+  Future<void> _createIndexes() async {
+    await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_txn_profile ON transactions(profile_id)');
+    await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_txn_category ON transactions(category_id)');
+    await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_txn_account ON transactions(account_id)');
+    await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_txn_occurred ON transactions(occurred_at)');
+    await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_txn_type ON transactions(transaction_type)');
+    await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_txn_sync ON transactions(sync_status)');
+    await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_cat_workspace ON categories(workspace_id)');
+    await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_acct_workspace ON accounts(workspace_id)');
+    await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_profile_workspace ON profiles(workspace_id)');
+    await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_budget_profile ON budgets(profile_id)');
+  }
 }
 
 LazyDatabase _openConnection() {

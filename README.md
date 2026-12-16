@@ -14,7 +14,7 @@
 
 Flutter application for Android and iOS. Local-first: all financial data stays on the device. No account required for core use.
 
-**Status:** Phase 1 scaffold — app shell, theme, drift schema and dashboard skeleton. Milestone 1.1.
+**Status:** Phase 1 in progress — Milestone 1.2 data layer (DAOs, repositories, bootstrap) complete. UI shell present; screens not yet bound to live data.
 
 ---
 

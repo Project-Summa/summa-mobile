@@ -6400,6 +6400,18 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $TransactionSplitsTable(this);
   late final $BudgetsTable budgets = $BudgetsTable(this);
   late final $AttachmentsTable attachments = $AttachmentsTable(this);
+  late final WorkspaceDao workspaceDao = WorkspaceDao(this as AppDatabase);
+  late final ProfileDao profileDao = ProfileDao(this as AppDatabase);
+  late final AccountDao accountDao = AccountDao(this as AppDatabase);
+  late final CategoryDao categoryDao = CategoryDao(this as AppDatabase);
+  late final TransactionDao transactionDao = TransactionDao(
+    this as AppDatabase,
+  );
+  late final TransactionSplitDao transactionSplitDao = TransactionSplitDao(
+    this as AppDatabase,
+  );
+  late final BudgetDao budgetDao = BudgetDao(this as AppDatabase);
+  late final AttachmentDao attachmentDao = AttachmentDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
